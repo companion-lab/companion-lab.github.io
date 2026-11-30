@@ -9,7 +9,7 @@
 
 use crate::pages::PluginEntry;
 
-pub static PLUGIN_CATALOG: [PluginEntry; 8] = [
+pub static PLUGIN_CATALOG: [PluginEntry; 9] = [
     PluginEntry {
         id: "chat",
         repo: "companion-lab/companion-plugin-chat",
@@ -102,6 +102,18 @@ pub static PLUGIN_CATALOG: [PluginEntry; 8] = [
         description: "Model Context Protocol client: connect MCP servers and expose their tools to the avatar.",
         icon: "fa-plug",
         color: "pink",
+        permissions: &["storage", "events", "tools"],
+        frontend: true,
+        backend: true,
+    },
+    PluginEntry {
+        id: "todos",
+        repo: "companion-lab/companion-plugin-todos",
+        name: "Todos",
+        version: "0.1.0",
+        description: "A shared todo list backed by SQLite: a settings tab, plus todo tools the avatar can call to list, add, complete, and delete items.",
+        icon: "fa-list-check",
+        color: "blue",
         permissions: &["storage", "events", "tools"],
         frontend: true,
         backend: true,
