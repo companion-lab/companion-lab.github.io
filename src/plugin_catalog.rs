@@ -9,7 +9,7 @@
 
 use crate::pages::PluginEntry;
 
-pub static PLUGIN_CATALOG: [PluginEntry; 9] = [
+pub static PLUGIN_CATALOG: [PluginEntry; 10] = [
     PluginEntry {
         id: "chat",
         repo: "companion-lab/companion-plugin-chat",
@@ -118,6 +118,18 @@ pub static PLUGIN_CATALOG: [PluginEntry; 9] = [
         frontend: true,
         backend: true,
     },
+    PluginEntry {
+        id: "desktop-control",
+        repo: "companion-lab/companion-plugin-desktop-control",
+        name: "Desktop Control",
+        version: "0.1.0",
+        description: "Cross-platform computer use: mouse, keyboard, screenshots, window focus, accessibility tree, OCR text finding, clipboard and waits, with approval prompts, blocked apps, rate limits and an audit log.",
+        icon: "fa-computer-mouse",
+        color: "indigo",
+        permissions: &["storage", "events", "tools", "capabilities", "screen"],
+        frontend: true,
+        backend: true,
+    },
 ];
 
-pub static CATALOG_PERMISSIONS: [&str; 5] = ["storage", "events", "tools", "secrets", "microphone"];
+pub static CATALOG_PERMISSIONS: [&str; 7] = ["storage", "events", "tools", "secrets", "microphone", "capabilities", "screen"];
