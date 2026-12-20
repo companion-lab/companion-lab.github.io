@@ -98,7 +98,7 @@ pub static PLUGIN_CATALOG: [PluginEntry; 10] = [
         id: "mcp",
         repo: "companion-lab/companion-plugin-mcp",
         name: "MCP Tools",
-        version: "0.8.0",
+        version: "0.8.1",
         description: "Model Context Protocol client: connect MCP servers and expose their tools to the avatar.",
         icon: "fa-plug",
         color: "pink",
