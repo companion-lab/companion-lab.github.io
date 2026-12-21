@@ -9,7 +9,7 @@
 
 use crate::pages::PluginEntry;
 
-pub static PLUGIN_CATALOG: [PluginEntry; 10] = [
+pub static PLUGIN_CATALOG: [PluginEntry; 11] = [
     PluginEntry {
         id: "chat",
         repo: "companion-lab/companion-plugin-chat",
@@ -130,6 +130,18 @@ pub static PLUGIN_CATALOG: [PluginEntry; 10] = [
         frontend: true,
         backend: true,
     },
+    PluginEntry {
+        id: "vision",
+        repo: "companion-lab/companion-plugin-vision",
+        name: "Vision",
+        version: "0.8.0",
+        description: "Screen, camera and ambient audio capture for the companion: live streams in a Vision settings tab plus capture_screen / capture_camera / listen tools the avatar can call.",
+        icon: "fa-eye",
+        color: "purple",
+        permissions: &["storage", "events", "tools", "capabilities", "screen", "camera", "microphone"],
+        frontend: true,
+        backend: true,
+    },
 ];
 
-pub static CATALOG_PERMISSIONS: [&str; 7] = ["storage", "events", "tools", "secrets", "microphone", "capabilities", "screen"];
+pub static CATALOG_PERMISSIONS: [&str; 8] = ["storage", "events", "tools", "secrets", "microphone", "capabilities", "screen", "camera"];
