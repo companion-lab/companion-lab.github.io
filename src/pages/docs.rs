@@ -14,6 +14,20 @@ pub struct DocArticle {
     pub markdown: &'static str,
 }
 
+impl DocArticle {
+    /// The article's own `# heading` (e.g. "Installing Companion") — the
+    /// page's H1, and the more descriptive title used in `<title>`, JSON-LD
+    /// and the sitemap. Falls back to the short sidebar `title` if the
+    /// markdown has no leading H1.
+    pub fn headline(&self) -> &'static str {
+        self.markdown
+            .lines()
+            .find_map(|line| line.strip_prefix("# "))
+            .map(str::trim)
+            .unwrap_or(self.title)
+    }
+}
+
 /// The docs shipped with the site. The markdown is embedded at build time
 /// (`include_str!`) because the Pages deployment is a static client-only
 /// bundle — there is no server to fetch content from.
@@ -103,7 +117,9 @@ fn DocsView(slug: Option<String>) -> Element {
                             "{DOC_ARTICLES.len()} records · live document"
                         }
                     }
-                    h1 {
+                    // Not an <h1>: the markdown article's own `#` heading is
+                    // the page's single H1.
+                    div {
                         class: "mt-8 text-5xl font-black uppercase leading-[0.95] tracking-tight text-white sm:text-7xl",
                         "Documentation"
                         span { class: "hud-cursor text-purple-400", "_" }

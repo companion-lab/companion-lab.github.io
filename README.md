@@ -67,16 +67,50 @@ To add an article: create `docs/content/<slug>.md`, then register it in the
 support, extend the renderer in
 `src/components/organisms/docs/markdown.rs`.
 
+## SEO and static prerendering
+
+All per-route SEO metadata lives in [`src/seo.rs`](src/seo.rs): titles,
+descriptions, canonical URLs (root-domain `https://companion-lab.github.io/…`,
+trailing slash for GitHub Pages directory indexes), robots directives,
+Open Graph/Twitter tags, JSON-LD and the sitemap route list. The runtime
+[`Seo`](src/components/seo.rs) component (rendered by the navbar layout)
+keeps `<title>`, description, canonical and social tags in sync when the SPA
+navigates.
+
+Because the app is a client-only WASM SPA, the deployed HTML is prerendered at
+build time: `src/prerender.rs` renders every route from `seo::prerender_paths()`
+with `dioxus-ssr`, replaces the `<!-- seo:start -->…<!-- seo:end -->` block in
+`index.html` with that route's head tags, puts the rendered body inside
+`#main` (inside `#prerender`, which the boot script removes as soon as Dioxus
+mounts), and writes `<route>/index.html`, `404.html` and `sitemap.xml`.
+
+The `prerender` Cargo feature (enabled only for this step) exposes the mode:
+
+```bash
+dx build @client --web --release
+PUBLIC=target/dx/companion-landing-page/release/web/public
+cp "$PUBLIC/index.html" "$PUBLIC/.shell.html"
+cargo run --features prerender --bin companion-landing-page -- \
+  --prerender "$PUBLIC" --shell "$PUBLIC/.shell.html"
+rm -f "$PUBLIC/.shell.html"
+python3 -m http.server 8788 --directory "$PUBLIC"
+```
+
+`public/robots.txt` and the generated `sitemap.xml` point at
+`https://companion-lab.github.io/sitemap.xml`. The checked-in
+`public/sitemap.xml` mirrors what the prerender generates.
+
 ## Deployment
 
 ### GitHub Pages (static landing page)
 
-Pushes to `main` automatically build the client-only WASM bundle and deploy it
-to GitHub Pages via [`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml).
+Pushes to `main` automatically build the client-only WASM bundle, prerender
+every route to static HTML, and deploy to GitHub Pages via
+[`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml).
 One-time setup: enable **Settings → Pages → Source: GitHub Actions** (the
-workflow also attempts to enable it itself). The site lives at
-`https://<owner>.github.io/companion-landing-page/`; the asset base path is
-derived from the repo name in CI, so local `dx serve` stays unprefixed.
+workflow also attempts to enable it itself). The site is served from the
+account root at `https://companion-lab.github.io/` (the repo is
+`companion-lab.github.io`), so asset and canonical URLs are root-based.
 
 ### Build-upload API (fullstack server)
 

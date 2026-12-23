@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://companion-lab.github.io/companion-landing-page/sitemap.xml
+Sitemap: https://companion-lab.github.io/sitemap.xml

@@ -42,6 +42,10 @@ default = ["web"]
 web = ["dioxus/web"]
 desktop = ["dioxus/desktop"]
 mobile = ["dioxus/mobile"]
+# Build-time static prerender of every route (src/prerender.rs, run with
+# `-- --prerender <public-dir>`). Uses dioxus-ssr through the dioxus `ssr`
+# feature; never enabled in the wasm/web build.
+prerender = ["dioxus/ssr"]
 server = [
     "dioxus/server",
     "dioxus/fullstack",

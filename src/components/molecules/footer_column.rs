@@ -78,6 +78,7 @@ pub fn FooterColumn(title: &'static str, links: Vec<FooterLink>) -> Element {
                             a {
                                 href: link.href,
                                 target: if link.external { "_blank" },
+                                rel: if link.external { "noopener noreferrer" },
                                 class: "hover:text-purple-400 transition-colors",
                                 "{link.label}"
                             }

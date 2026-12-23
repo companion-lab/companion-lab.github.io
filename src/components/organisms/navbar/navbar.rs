@@ -1,7 +1,10 @@
 use dioxus::prelude::*;
 
 use crate::{
-    components::atoms::{IconButton, NavLink, NavLinkVariant},
+    components::{
+        atoms::{IconButton, NavLink, NavLinkVariant},
+        Seo,
+    },
     config::{COMMUNITY_GITHUB_URL, DISCORD_URL},
     route::Route,
 };
@@ -20,6 +23,8 @@ pub fn Navbar() -> Element {
     let mut menu_open = use_signal(|| false);
 
     rsx! {
+        // The layout wraps every route, so the head stays in sync everywhere.
+        Seo {}
         header {
             id: "navbar",
             class: "fixed w-full top-0 z-50 bg-[#05010f]/90 backdrop-blur-md border-b border-white/10 transition-all duration-300",

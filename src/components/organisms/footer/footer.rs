@@ -26,6 +26,11 @@ pub fn Footer() -> Element {
                     external: false,
                 },
                 FooterLink {
+                    label: "Importing plugins",
+                    href: "/docs/importing-plugins",
+                    external: false,
+                },
+                FooterLink {
                     label: "Creating plugins",
                     href: "/docs/creating-plugins",
                     external: false,
@@ -57,7 +62,7 @@ pub fn Footer() -> Element {
                 },
                 FooterLink {
                     label: "Settings",
-                    href: "#",
+                    href: "/docs/usage",
                     external: false,
                 },
             ],

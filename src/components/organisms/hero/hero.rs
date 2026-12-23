@@ -73,6 +73,8 @@ pub fn Hero() -> Element {
                                 canvas {
                                     id: "hero-vrm-canvas",
                                     class: "absolute inset-0 h-full w-full",
+                                    role: "img",
+                                    "aria-label": "Live 3D VRM avatar preview",
                                 }
                                 div {
                                     id: "hero-vrm-loading",

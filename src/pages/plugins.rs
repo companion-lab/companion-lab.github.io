@@ -324,7 +324,7 @@ fn PluginCard(plugin: &'static PluginEntry, index: String) -> Element {
                     i { class: "fa-solid {plugin.icon} text-lg {icon_color}", "aria-hidden": "true" }
                 }
                 div {
-                    h3 { class: "text-base font-semibold text-white", "{plugin.name}" }
+                    h2 { class: "text-base font-semibold text-white", "{plugin.name}" }
                     span {
                         class: "font-mono text-[10px] tracking-[0.2em] text-gray-500",
                         if plugin.version.is_empty() {

@@ -110,16 +110,35 @@ jobs:
       - name: Build static web app
         run: dx build @client --web --release
 
+      # Render every route to static HTML (and write 404.html + sitemap.xml)
+      # so crawlers see the content in the initial HTML and deep links return
+      # 200 instead of the 404 fallback. See src/prerender.rs and src/seo.rs.
+      - name: Prerender routes into static HTML
+        run: |
+          PUBLIC=target/dx/companion-landing-page/release/web/public
+          cp "$PUBLIC/index.html" "$PUBLIC/.shell.html"
+          cargo run --quiet --features prerender --bin companion-landing-page -- \
+            --prerender "$PUBLIC" --shell "$PUBLIC/.shell.html"
+          rm -f "$PUBLIC/.shell.html"
+
       - name: Prepare Pages artifact
         working-directory: target/dx/companion-landing-page/release/web/public
         run: |
-          # SPA fallback: GitHub Pages serves 404.html for unknown paths, which
-          # boots the app and lets the router render the catch-all route.
-          cp index.html 404.html
           touch .nojekyll
           # dx drops a backup of the custom index.html template next to the
           # output; don't ship it.
           rm -f index.html.bak
+
+          # Sanity checks: the prerender must have produced real pages and the
+          # root-domain sitemap (a regression here silently breaks indexing).
+          test -s index.html
+          test -s docs/index.html
+          test -s docs/installation/index.html
+          test -s 404.html
+          grep -q '<h1' index.html
+          grep -q '<h1' docs/installation/index.html
+          grep -q 'https://companion-lab.github.io/' sitemap.xml
+          ! grep -q 'companion-landing-page' sitemap.xml
 
       - uses: actions/configure-pages@v5
         with:

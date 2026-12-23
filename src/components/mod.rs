@@ -8,6 +8,9 @@
 mod atoms;
 mod molecules;
 mod organisms;
+mod seo;
+
+pub use seo::Seo;
 
 // molecules has no glob re-export: its users all import through
 // `components::molecules::…`, so a re-export here would be dead code.

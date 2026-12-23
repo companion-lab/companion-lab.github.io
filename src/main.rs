@@ -7,6 +7,12 @@ mod pages;
 mod plugin_catalog;
 mod plugin_releases;
 mod route;
+mod seo;
+
+// Build-time static prerender (native only, opt-in through the `prerender`
+// feature) — see src/prerender.rs.
+#[cfg(all(feature = "prerender", not(target_arch = "wasm32")))]
+mod prerender;
 
 // The upload API is native-only: its server functions and storage stack
 // (sqlx, S3) don't build for wasm, and the static web client never calls
@@ -17,11 +23,18 @@ mod server;
 use crate::route::Route;
 use dioxus::prelude::*;
 
-const FAVICON: Asset = asset!("/assets/favicon.ico");
 const MAIN_CSS: Asset = asset!("/assets/main.css");
 const TAILWIND_CSS: Asset = asset!("/assets/tailwind.css");
 
 fn main() {
+    // Static prerender mode: `cargo run --features prerender -- --prerender
+    // <public-dir> [--shell <html>]`. Renders every route to HTML and exits
+    // without launching the app.
+    #[cfg(all(feature = "prerender", not(target_arch = "wasm32")))]
+    if std::env::args().skip(1).any(|arg| arg == "--prerender") {
+        std::process::exit(crate::prerender::run());
+    }
+
     #[cfg(not(all(feature = "server", not(target_arch = "wasm32"))))]
     dioxus::launch(App);
 
@@ -64,17 +77,12 @@ fn App() -> Element {
     crate::latest_release::provide();
 
     rsx! {
-        document::Link { rel: "icon", href: FAVICON }
+        // Fonts, icons and head metadata live in index.html (and are replaced
+        // per route by the prerender). The CSS links stay here so `dx serve`
+        // (which serves the raw template) still styles the app.
         document::Link { rel: "stylesheet", href: MAIN_CSS }
         document::Link { rel: "stylesheet", href: TAILWIND_CSS }
-        // Fonts
-        document::Link { rel: "preconnect", href: "https://fonts.googleapis.com" }
-        document::Link { rel: "preconnect", href: "https://fonts.gstatic.com", crossorigin: "anonymous" }
-        document::Link { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" }
-        // FontAwesome
-        document::Link { rel: "stylesheet", href: "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" }
 
-        // Body attributes handled by wrapper? Use html class scroll-smooth via document? skip
         Router::<Route> {}
     }
 }
